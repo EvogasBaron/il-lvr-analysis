@@ -25,3 +25,9 @@ data/raw/uniswap/*/*.csv
 !data/raw/uniswap/toolkit_sample/
 data/processed/*.csv
 data/processed/*.parquet
+
+# Blockchain / Hardhat / Local IPFS cache
+blockchain/node_modules/
+blockchain/cache/
+blockchain/artifacts/
+data/ipfs_local/
