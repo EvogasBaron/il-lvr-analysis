@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:12,000
+Bước 1: Biên dịch và kiểm thử tự động Smart Contract (ILCreditToken & ILRiskRegistry) bằng Hardhat.
+
+2
+00:00:12,000 --> 00:00:25,000
+Triển khai hai hợp đồng thông minh lên Testnet và khởi tạo các vai trò RBAC (Admin, Analyst, Viewer).
+
+3
+00:00:25,000 --> 00:00:45,000
+Bước 2: Mở DApp Web3.py (Streamlit), kiểm tra kết nối on-chain, số dư token ILC và kết quả phân tích Uniswap v3.
+
+4
+00:00:45,000 --> 00:01:15,000
+Bước 3: Bật mã hóa lai AES-256-GCM + RSA-2048 cho dữ liệu nhạy cảm và tải đồng thời 3 tệp (PDF, PNG, JSON) lên IPFS.
+
+5
+00:01:15,000 --> 00:01:35,000
+Gửi giao dịch registerRiskReport ghi 3 IPFS CID và mức IL dự báo lên Blockchain, nhận Tx Hash xác nhận.
+
+6
+00:01:35,000 --> 00:01:55,000
+Bước 4: Thực hiện nghiệp vụ verifyRiskThreshold để xác minh ngưỡng rủi ro (SAFE / WARNING / CRITICAL).
+
+7
+00:01:55,000 --> 00:02:20,000
+Kiểm tra RBAC với tài khoản Viewer: thanh toán 10 ILC Token (approve + burnFromAccess) để mở khóa và giải mã tài nguyên từ IPFS.
+
+8
+00:02:20,000 --> 00:02:45,000
+Bước 5: Demo cấp phát (Mint), chuyển (Transfer) token ERC-20 ILC và chạy kiểm thử tích hợp pytest pass 100%.

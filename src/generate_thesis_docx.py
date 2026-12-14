@@ -34,7 +34,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 REPORTS_DIR = ROOT_DIR / "reports"
 TABLES_DIR = REPORTS_DIR / "tables"
 FIGURES_DIR = REPORTS_DIR / "figures"
-OUTPUT_DOCX = REPORTS_DIR / "Do_An_Tot_Nghiep_UniswapV3_IL_LVR.docx"
+OUTPUT_DOCX = ROOT_DIR / "Do_An_UniswapV3_IL_LVR.docx"
 
 
 def set_cell_background(cell, fill_hex: str) -> None:
@@ -111,15 +111,15 @@ def configure_styles(doc: docx.Document) -> None:
 
     normal_style = doc.styles["Normal"]
     normal_style.font.name = "Times New Roman"
-    normal_style.font.size = Pt(12)
+    normal_style.font.size = Pt(14.5)
     normal_style.paragraph_format.line_spacing = 1.3
     normal_style.paragraph_format.space_after = Pt(6)
     normal_style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
     heading_configs = {
-        "Heading 1": (16, True, RGBColor(15, 52, 96), Pt(18), Pt(8)),
-        "Heading 2": (13.5, True, RGBColor(26, 75, 132), Pt(14), Pt(6)),
-        "Heading 3": (12, True, RGBColor(40, 40, 40), Pt(10), Pt(4)),
+        "Heading 1": (18, True, RGBColor(15, 52, 96), Pt(18), Pt(8)),
+        "Heading 2": (16, True, RGBColor(26, 75, 132), Pt(14), Pt(6)),
+        "Heading 3": (15, True, RGBColor(40, 40, 40), Pt(10), Pt(4)),
     }
     for style_name, (pt_size, is_bold, color, space_before, space_after) in heading_configs.items():
         st = doc.styles[style_name]
@@ -140,12 +140,12 @@ def add_p(doc: docx.Document, text: str = "", bold_prefix: str = "", italic: boo
         r_bold = p.add_run(bold_prefix)
         r_bold.bold = True
         r_bold.font.name = "Times New Roman"
-        r_bold.font.size = Pt(12)
+        r_bold.font.size = Pt(14.5)
     if text:
         r_txt = p.add_run(text)
         r_txt.italic = italic
         r_txt.font.name = "Times New Roman"
-        r_txt.font.size = Pt(12)
+        r_txt.font.size = Pt(14.5)
     return p
 
 
@@ -157,10 +157,10 @@ def add_bullet(doc: docx.Document, bold_prefix: str, text: str) -> None:
         rb = p.add_run(bold_prefix)
         rb.bold = True
         rb.font.name = "Times New Roman"
-        rb.font.size = Pt(12)
+        rb.font.size = Pt(14.5)
     rt = p.add_run(text)
     rt.font.name = "Times New Roman"
-    rt.font.size = Pt(12)
+    rt.font.size = Pt(14.5)
 
 
 def add_formula_block(doc: docx.Document, formula_text: str, eq_number: str = "") -> None:
@@ -196,7 +196,7 @@ def add_styled_table(
         crun = cp.add_run(caption)
         crun.bold = True
         crun.font.name = "Times New Roman"
-        crun.font.size = Pt(11)
+        crun.font.size = Pt(14.5)
         crun.font.color.rgb = RGBColor(20, 45, 90)
 
     table = doc.add_table(rows=1 + len(rows), cols=len(headers))
@@ -264,7 +264,7 @@ def add_figure(doc: docx.Document, img_path: Path, caption: str, width_inches: f
     run_cap.italic = True
     run_cap.bold = True
     run_cap.font.name = "Times New Roman"
-    run_cap.font.size = Pt(10.5)
+    run_cap.font.size = Pt(14.5)
     run_cap.font.color.rgb = RGBColor(40, 40, 40)
 
 
@@ -419,11 +419,15 @@ def build_table_of_contents_section(doc: docx.Document) -> None:
         ("6.1. Thiết kế 4 Chiến lược Quản trị Thanh khoản & Mô hình Chi phí Thực tế", 2, 35),
         ("6.2. Kết quả Backtest Ngoại mẫu qua 8 Fold Walk-Forward", 2, 37),
         ("6.3. Phân tích Độ nhạy theo Kịch bản Chi phí Gas (5 Gwei vs 20 Gwei vs 60 Gwei)", 2, 41),
-        ("CHƯƠNG 7: KẾT LUẬN, HÀM Ý QUẢN TRỊ RỦI RO VÀ HƯỚNG PHÁT TRIỂN", 1, 44),
-        ("7.1. Tổng kết Kiểm định 12 Giả thuyết Nghiên cứu", 2, 44),
-        ("7.2. Khuyến nghị Thực tiễn cho Nhà Cung cấp Thanh khoản (LP) & Giao thức AMM", 2, 46),
-        ("7.3. Hạn chế của Nghiên cứu và Hướng Phát triển Tiếp theo", 2, 47),
-        ("TÀI LIỆU THAM KHẢO (REFERENCES)", 1, 49),
+        ("CHƯƠNG 7: TRIỂN KHAI HỆ THỐNG BLOCKCHAIN, DAPP WEB3.PY, IPFS & ERC-20", 1, 44),
+        ("7.1. Kiến trúc Hybrid On-chain / Off-chain & Hợp đồng thông minh", 2, 44),
+        ("7.2. Lớp DApp Web3.py, Mã hóa AES-256/RSA-2048 & Lưu trữ IPFS + RBAC", 2, 46),
+        ("7.3. Tích hợp Token ERC-20 (ILCreditToken) & Kết quả Kiểm thử", 2, 47),
+        ("CHƯƠNG 8: KẾT LUẬN, HÀM Ý QUẢN TRỊ RỦI RO VÀ HƯỚNG PHÁT TRIỂN", 1, 49),
+        ("8.1. Tổng kết Kiểm định 12 Giả thuyết Nghiên cứu", 2, 49),
+        ("8.2. Khuyến nghị Thực tiễn cho Nhà Cung cấp Thanh khoản (LP) & Giao thức AMM", 2, 51),
+        ("8.3. Hạn chế của Nghiên cứu và Hướng Phát triển Tiếp theo", 2, 52),
+        ("TÀI LIỆU THAM KHẢO (REFERENCES)", 1, 54),
     ]
 
     for title, level, page in toc_items:
@@ -481,7 +485,8 @@ def build_table_of_contents_section(doc: docx.Document) -> None:
         ("Bảng 5.2: Phân rã sai số dự báo điểm RMSE theo chế độ biến động thị trường", 33),
         ("Bảng 6.1: So sánh hiệu năng đầu tư toàn diện của 4 chiến lược cung cấp thanh khoản qua 8 fold Walk-Forward", 38),
         ("Bảng 6.2: Phân tích độ nhạy của các chiến lược quản trị vị thế theo 3 kịch bản chi phí Gas", 42),
-        ("Bảng 7.1: Tổng kết kết quả kiểm định thực nghiệm 12 giả thuyết nghiên cứu của đồ án", 45),
+        ("Bảng 7.1: Tổng hợp các nghiệp vụ, ràng buộc logic và kiểm thử hệ thống Smart Contract", 46),
+        ("Bảng 8.1: Tổng kết kết quả kiểm định thực nghiệm 12 giả thuyết nghiên cứu của đồ án", 50),
     ]
     for caption, page in table_items:
         p = doc.add_paragraph()
@@ -615,6 +620,11 @@ def build_Thesis_Document() -> Path:
         ["w (Range Width)", "Độ rộng bán kính vùng thanh khoản tương đối xung quanh giá mở vị thế: Pa = P0*(1-w), Pb = P0*(1+w)"],
         ["DM-HLN Test", "Kiểm định Diebold–Mariano (1995) hiệu chỉnh mẫu hữu hạn Harvey–Leybourne–Newbold (1997) với phương sai HAC"],
         ["VaR95 / CVaR95 (ES)", "Value-at-Risk và Conditional Value-at-Risk (Expected Shortfall) ở mức tin cậy 95%"],
+        ["DApp / Web3.py / RPC", "Ứng dụng phi tập trung / Thư viện Python kết nối EVM / Giao thức Remote Procedure Call"],
+        ["IPFS / CID", "InterPlanetary File System (Lưu trữ phi tập trung) / Content Identifier"],
+        ["RBAC", "Role-Based Access Control (Kiểm soát truy cập dựa trên vai trò: Admin, Analyst, Viewer)"],
+        ["ERC-20 (ILC)", "Chuẩn token có thể thay thế trên Ethereum; ILCreditToken dùng thanh toán/xác thực báo cáo"],
+        ["AES-256-GCM / RSA-2048", "Thuật toán mã hóa đối xứng và bất đối xứng bảo vệ dữ liệu nhạy cảm đầu vào/ra"],
     ]
     add_styled_table(
         doc,
@@ -1373,11 +1383,79 @@ def build_Thesis_Document() -> Path:
     doc.add_page_break()
 
     # =========================================================================
-    # CHƯƠNG 7: KẾT LUẬN, HÀM Ý QUẢN TRỊ VÀ HƯỚNG PHÁT TRIỂN
+    # CHƯƠNG 7: TRIỂN KHAI HỆ THỐNG BLOCKCHAIN, DAPP WEB3.PY, IPFS & ERC-20
     # =========================================================================
-    doc.add_heading("CHƯƠNG 7: KẾT LUẬN, HÀM Ý QUẢN TRỊ RỦI RO VÀ HƯỚNG PHÁT TRIỂN", level=1)
+    doc.add_heading("CHƯƠNG 7: TRIỂN KHAI HỆ THỐNG BLOCKCHAIN, DAPP WEB3.PY, IPFS VÀ TOKEN ERC-20", level=1)
 
-    doc.add_heading("7.1. Tổng kết Kiểm định 12 Giả thuyết Nghiên cứu", level=2)
+    doc.add_heading("7.1. Kiến trúc Hybrid On-chain / Off-chain & Hợp đồng thông minh", level=2)
+    add_p(
+        doc,
+        "Do mô hình học máy Gradient Boosting, Split Conformal và chuỗi thời gian đa chu kỳ đòi hỏi tính toán lớn không thể thực thi trực tiếp "
+        "trên EVM, hệ thống áp dụng kiến trúc lai (Hybrid Architecture): tầng phân tích định lượng DeFi chạy off-chain bằng Python, còn tầng xác thực, "
+        "lưu vết báo cáo, phân quyền và thanh toán vận hành on-chain qua hai hợp đồng thông minh Solidity 0.8.20 triển khai trên mạng Hardhat Local / Ethereum Sepolia Testnet."
+    )
+    add_bullet(
+        doc,
+        "Ba nghiệp vụ chính trên ILRiskRegistry.sol: ",
+        "(1) registerRiskReport lưu trữ thông tin pool Uniswap v3, khoảng giá [tickLower, tickUpper], chân trời dự báo (1/7/30 ngày), giá trị IL dự báo (bps) "
+        "cùng 3 định danh IPFS CID (PDF, PNG, JSON); (2) verifyRiskThreshold đối chiếu mức IL dự báo với ngưỡng rủi ro cho phép để phân loại trạng thái SAFE / WARNING / CRITICAL; "
+        "(3) unlockReportWithToken và getReport cho phép người dùng thanh toán token ERC-20 để mở khóa quyền truy xuất báo cáo."
+    )
+    add_bullet(
+        doc,
+        "Các ràng buộc logic và kỹ thuật thực hiện: ",
+        "Áp dụng OpenZeppelin AccessControl kết hợp câu lệnh require(...) ở cấp độ EVM để bảo đảm: (i) chỉ tài khoản có vai trò ANALYST_ROLE hoặc DEFAULT_ADMIN_ROLE mới được đăng ký/xác minh báo cáo; "
+        "(ii) tickLower < tickUpper; (iii) horizonDays thuộc {1, 7, 30}; (iv) bắt buộc cung cấp đủ 3 CID (PDF, PNG, JSON); và (v) không cho phép sửa đổi khi báo cáo đã bị khóa (locked = true)."
+    )
+
+    doc.add_heading("7.2. Lớp DApp Web3.py, Mã hóa AES-256/RSA-2048 & Lưu trữ IPFS + RBAC", level=2)
+    add_p(
+        doc,
+        "Giao diện DApp được xây dựng bằng Streamlit kết nối trực tiếp với Smart Contract thông qua thư viện Web3.py (src/blockchain/web3_client.py), "
+        "cung cấp đầy đủ các thao tác đọc dữ liệu on-chain, gửi giao dịch có ký số và theo dõi Tx Hash / Gas Used."
+    )
+    add_bullet(
+        doc,
+        "Mã hóa lai AES-256-GCM + RSA-2048-OAEP (crypto_utils.py): ",
+        "Mọi dữ liệu nhạy cảm đầu vào/đầu ra (cấu hình vị thế riêng tư, báo cáo PDF, biểu đồ PNG, metadata JSON) đều được mã hóa bằng khóa phiên ngẫu nhiên AES-256-GCM; "
+        "sau đó khóa phiên AES được bọc bằng khóa công khai RSA-2048 trước khi đưa lên IPFS."
+    )
+    add_bullet(
+        doc,
+        "Lưu trữ phi tập trung IPFS & Kiểm soát truy cập RBAC (ipfs_client.py): ",
+        "Hệ thống hỗ trợ đẩy và truy xuất (upload + retrieve) đồng thời 3 loại tệp PDF, PNG và JSON lên Pinata IPFS API (hoặc kho IPFS cục bộ theo mã băm SHA-256 khi chưa cấu hình JWT). "
+        "Hàm canAccessEncryptedCids trên Smart Contract thực thi RBAC theo 3 vai trò (ADMIN, ANALYST, VIEWER): chỉ ADMIN/ANALYST hoặc VIEWER đã thanh toán mở khóa mới được phép tải và giải mã tài nguyên."
+    )
+
+    doc.add_heading("7.3. Tích hợp Token ERC-20 (ILCreditToken) & Kết quả Kiểm thử", level=2)
+    add_p(
+        doc,
+        "Hợp đồng ILCreditToken.sol (ký hiệu ILC, chuẩn ERC-20) được tích hợp trực tiếp vào quy trình cấp quyền và mở khóa báo cáo với 3 nghiệp vụ chính: "
+        "cấp phát token mới (mint bởi MINTER_ROLE), chuyển token giữa các ví (transfer), và phê duyệt/tiêu thụ phí mở khóa báo cáo (approve + burnFromAccess thông qua ILRiskRegistry)."
+    )
+
+    blockchain_rows = [
+        ["Hợp đồng thông minh", "ILRiskRegistry.sol (Solidity 0.8.20)", "3 nghiệp vụ chính + >=2 ràng buộc logic + Testnet deploy/test", "Đạt (3/3 Hardhat test pass)"],
+        ["DApp & Mã hóa", "app.py + web3_client.py + crypto_utils.py", "Đọc/ghi on-chain, hiển thị trạng thái, AES-256-GCM + RSA-2048", "Đạt (Tích hợp đầy đủ)"],
+        ["IPFS & RBAC", "ipfs_client.py + AccessControl (Solidity)", "Upload/Retrieve 3 loại tệp (PDF, PNG, JSON) + RBAC 3 vai trò", "Đạt (Kiểm thử tự động)"],
+        ["Token ERC-20", "ILCreditToken.sol (ILC)", "Mint, Transfer, Approve & Burn mở khóa báo cáo trên Registry", "Đạt (3/3 Hardhat test pass)"],
+    ]
+    add_styled_table(
+        doc,
+        headers=["Thành phần", "Module / Contract", "Yêu cầu Kỹ thuật Đáp ứng", "Trạng thái Kiểm thử"],
+        rows=blockchain_rows,
+        caption="Bảng 7.1: Tổng hợp các nghiệp vụ, ràng buộc logic và kiểm thử hệ thống Smart Contract",
+        font_size=11.0,
+    )
+
+    doc.add_page_break()
+
+    # =========================================================================
+    # CHƯƠNG 8: KẾT LUẬN, HÀM Ý QUẢN TRỊ VÀ HƯỚNG PHÁT TRIỂN
+    # =========================================================================
+    doc.add_heading("CHƯƠNG 8: KẾT LUẬN, HÀM Ý QUẢN TRỊ RỦI RO VÀ HƯỚNG PHÁT TRIỂN", level=1)
+
+    doc.add_heading("8.1. Tổng kết Kiểm định 12 Giả thuyết Nghiên cứu", level=2)
     concl_rows = [
         ["H1.1", "Biến động giá làm tăng IL & LVR", "ỦNG HỘ MẠNH", "feat_rvol_24h có p = 1.80e-08 (IL) và p = 2.92e-78, R² = 57.4% (LVR) trên mẫu cố định độ rộng."],
         ["H1.2", "Range hẹp khuếch đại rủi ro đuôi & OOR", "ỦNG HỘ MẠNH", "Hệ số tương tác vol_x_narrow ở phân vị 95% lớn gấp 18.0 lần so với tại trung vị (p < 1e-90)."],
@@ -1396,11 +1474,11 @@ def build_Thesis_Document() -> Path:
         doc,
         headers=["Giả thuyết", "Nội dung cốt lõi", "Kết luận Kiểm định", "Bằng chứng Định lượng Thực nghiệm"],
         rows=concl_rows,
-        caption="Bảng 7.1: Bảng tổng hợp kết quả kiểm định 12 giả thuyết nghiên cứu của đồ án",
-        font_size=8.5,
+        caption="Bảng 8.1: Bảng tổng hợp kết quả kiểm định 12 giả thuyết nghiên cứu của đồ án",
+        font_size=10.5,
     )
 
-    doc.add_heading("7.2. Khuyến nghị Thực tiễn cho Nhà Cung cấp Thanh khoản (LP) & Giao thức AMM", level=2)
+    doc.add_heading("8.2. Khuyến nghị Thực tiễn cho Nhà Cung cấp Thanh khoản (LP) & Giao thức AMM", level=2)
     add_bullet(
         doc,
         "1. Đối với các cặp tài sản biến động mạnh (ETH/USDC, WBTC/USDC): ",
@@ -1416,7 +1494,7 @@ def build_Thesis_Document() -> Path:
         "khi xảy ra khủng hoảng hệ thống tương tự sự kiện SVB tháng 03/2023.",
     )
 
-    doc.add_heading("7.3. Hạn chế của Nghiên cứu và Hướng Phát triển Tiếp theo", level=2)
+    doc.add_heading("8.3. Hạn chế của Nghiên cứu và Hướng Phát triển Tiếp theo", level=2)
     add_p(
         doc,
         "Mặc dù đồ án đã sử dụng dữ liệu thực tế đa chu kỳ 2021–2025 và tuân thủ nghiêm ngặt các tiêu chuẩn chống rò rỉ tương lai, nghiên cứu vẫn "
@@ -1446,7 +1524,7 @@ def build_Thesis_Document() -> Path:
     refs = [
         "Adams, H., Zinsmeister, N., & Robinson, D. (2020). Uniswap v2 Core. Uniswap Protocol Technical Whitepaper.",
         "Adams, H., Zinsmeister, N., Salem, M., Keefer, R., & Robinson, D. (2021). Uniswap v3 Core. Uniswap Protocol Technical Whitepaper.",
-        "angeris, G., Kao, H. T., Chiang, R., Noyes, C., & Chitra, T. (2021). An analysis of Uniswap markets. Cryptoeconomic Systems, 1(1).",
+        "Angeris, G., Kao, H. T., Chiang, R., Noyes, C., & Chitra, T. (2021). An analysis of Uniswap markets. Cryptoeconomic Systems, 1(1).",
         "Capponi, A., & Jia, R. (2021). The adoption of blockchain-based decentralized exchanges. arXiv preprint arXiv:2103.08842.",
         "Cartea, Á., Drissi, F., & Monga, M. (2023). Decentralized finance and automated market making: Execution and speculation. SSRN Electronic Journal.",
         "Diebold, F. X., & Mariano, R. S. (1995). Comparing predictive accuracy. Journal of Business & Economic Statistics, 13(3), 253–263.",
@@ -1470,7 +1548,7 @@ def build_Thesis_Document() -> Path:
         p.paragraph_format.space_after = Pt(5)
         r = p.add_run(ref)
         r.font.name = "Times New Roman"
-        r.font.size = Pt(11.5)
+        r.font.size = Pt(14.5)
 
     OUTPUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
     alt_path = REPORTS_DIR / "Do_An_Tot_Nghiep_UniswapV3_IL_LVR_MUC_LUC.docx"

@@ -88,6 +88,24 @@ pytest tests/ -v
 
 ---
 
+## 2b. Tích hợp Blockchain, DApp Web3.py, IPFS (RBAC) & Token ERC-20
+
+Hệ thống được mở rộng thêm tầng On-chain & DApp đáp ứng đầy đủ kiến trúc Hybrid:
+- **Smart Contracts (`blockchain/contracts/`):**
+  - `ILCreditToken.sol`: Token ERC-20 (`ILC`) hỗ trợ `mint`, `transfer`, `burnFromAccess`.
+  - `ILRiskRegistry.sol`: Quản lý hồ sơ rủi ro IL/LVR, xác minh ngưỡng (`SAFE`/`WARNING`/`CRITICAL`), ràng buộc logic & RBAC (`ADMIN`, `ANALYST`, `VIEWER`).
+- **Lớp Python Web3 & Bảo mật (`src/blockchain/`):**
+  - `crypto_utils.py`: Mã hóa lai **AES-256-GCM + RSA-2048-OAEP**.
+  - `ipfs_client.py`: Upload/Retrieve 3 loại dữ liệu (**PDF, PNG, JSON**) qua Pinata API hoặc Local IPFS fallback.
+  - `web3_client.py`: Giao tiếp Smart Contract qua `Web3.py`.
+- **Giao diện DApp:** `app.py` (`streamlit run app.py`).
+- **Tài liệu & Báo cáo bổ sung:**
+  - Hướng dẫn cài đặt & cấu hình Demo: [docs/DEMO_SETUP_GUIDE.md](docs/DEMO_SETUP_GUIDE.md)
+  - Slide thuyết trình (`font > 18pt`): [reports/Slide_Bao_Cao_UniswapV3_IL_LVR.pptx](reports/Slide_Bao_Cao_UniswapV3_IL_LVR.pptx)
+  - Kịch bản & phụ đề Video Demo: [docs/DEMO_VIDEO_SCRIPT_AND_CAPTIONS.md](docs/DEMO_VIDEO_SCRIPT_AND_CAPTIONS.md) & [docs/demo_captions.srt](docs/demo_captions.srt)
+
+---
+
 ## 3. Các Giả định & Quy tắc Kỹ thuật Quan trọng
 
 1. **Chống rò rỉ tương lai (Zero Look-Ahead Bias):**
