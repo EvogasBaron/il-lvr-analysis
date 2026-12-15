@@ -1,7 +1,6 @@
 # DATASET_PLAN.md: Thu thập và ghép dữ liệu cho đồ án phân tích IL trên Uniswap v3
 
-> File này giao việc cho AI coding agent. Đọc kèm `PROJECT_CONTEXT.md`.
-> Quy tắc chung: **không tự bịa tên cột, địa chỉ pool hay URL.** Mọi tên cột phải lấy từ schema thật hoặc dữ liệu đã tải về. Chỗ nào chưa chắc, hỏi lại hoặc ghi vào `docs/open_questions.md`.
+> Tài liệu đặc tả nguồn dữ liệu, quy trình thu thập và ghép dữ liệu chuẩn hóa theo `PROJECT_CONTEXT.md`.
 
 ---
 
